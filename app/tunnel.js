@@ -15,7 +15,7 @@ const FILES = {
 const DIR = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), '.cache'), 'minecraft-v2-en-ligne');
 const sha = buf => crypto.createHash('sha256').update(buf).digest('hex');
 
-let child = null, run = 0;
+let child = null, run = 0, shown = false; // shown : le lien a été donné au jeu
 
 async function tool(progress) {
   if (process.env.MCV2_TUNNEL) return process.env.MCV2_TUNNEL; // autre programme de tunnel (tests)
@@ -36,9 +36,31 @@ async function tool(progress) {
   return file;
 }
 
+// Le nom du lien met parfois du temps à exister dans l'annuaire d'Internet (DNS). L'ouvrir trop tôt donne
+// « site inaccessible », et le PC garde cette erreur en mémoire : on n'affiche le lien qu'une fois le nom publié.
+// On interroge les annuaires publics directement, pour ne pas mettre d'erreur en mémoire sur ce PC.
+const DOH = ['https://cloudflare-dns.com/dns-query', 'https://dns.google/resolve'];
+async function published(host) {
+  const r = await Promise.all(DOH.map(async u => {
+    try {
+      const a = await fetch(`${u}?name=${host}&type=A`, { headers: { accept: 'application/dns-json' }, signal: AbortSignal.timeout(5000) });
+      const j = await a.json(); return j.Status === 0 && !!(j.Answer && j.Answer.length);
+    } catch (e) { return null; } // annuaire injoignable
+  }));
+  return r.includes(false) ? false : r.includes(true) ? true : null; // null : impossible de vérifier
+}
+async function waitPublished(host, alive) {
+  let ok = null;
+  for (const end = Date.now() + 90000; Date.now() < end && alive();) {
+    await new Promise(r => setTimeout(r, 3000));
+    ok = await published(host); if (ok) return true;
+  }
+  return ok; // false : le lien n'existe pas ; null : non vérifiable, on le donne quand même
+}
+
 // Ouvre le tunnel vers le port local. Renvoie l'adresse https://….trycloudflare.com ; onDown : tunnel coupé ensuite.
 async function open(port, progress, onDown) {
-  close();
+  close(); shown = false;
   const me = ++run;
   const file = await tool(progress);
   if (me !== run) throw new Error('cancelled');
@@ -47,7 +69,7 @@ async function open(port, progress, onDown) {
   const cfg = path.join(DIR, 'vide.yml'); // ignore une éventuelle configuration cloudflared déjà présente sur le PC
   await fs.promises.writeFile(cfg, '');
   if (me !== run) throw new Error('cancelled');
-  return new Promise((resolve, reject) => {
+  const url = await new Promise((resolve, reject) => {
     const c = spawn(file, ['tunnel', '--config', cfg, '--no-autoupdate', '--url', 'http://127.0.0.1:' + port], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
     child = c;
     let log = '', url = null, up = false;
@@ -61,11 +83,19 @@ async function open(port, progress, onDown) {
     };
     c.stdout.on('data', read); c.stderr.on('data', read);
     c.on('error', () => fail('blocked'));
-    c.on('exit', () => { const mine = child === c; if (!up) fail(mine ? 'stopped' : 'cancelled'); else if (mine) { child = null; onDown(); } });
+    c.on('exit', () => { const mine = child === c; if (!up) fail(mine ? 'stopped' : 'cancelled'); else if (mine) { child = null; if (shown) onDown(); } });
   });
+  if (process.env.MCV2_TUNNEL) { shown = true; return url; }
+  progress('dns');
+  const ok = await waitPublished(new URL(url).hostname, () => me === run && child);
+  if (me !== run) throw new Error('cancelled');
+  if (!child) throw new Error('stopped');
+  if (ok === false) { close(); throw new Error('dns'); }
+  shown = true;
+  return url;
 }
 
 function close() { run++; const c = child; child = null; if (c) { try { c.kill(); } catch (e) {} } }
 process.on('exit', close);
 
-module.exports = { open, close };
+module.exports = { open, close, published };
