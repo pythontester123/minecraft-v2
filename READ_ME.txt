@@ -54,6 +54,20 @@
       « Rejoindre ». Sans l'application : ouvrir http://192.168.1.20:3000
       dans un navigateur.
 
+  Jouer EN LIGNE avec des amis qui ne sont pas chez vous (par Internet) :
+    - L'hôte : Échap → « Ouvrir en réseau local » → « Ouvrir en ligne
+      (Internet) ». La première fois, le jeu télécharge l'outil de connexion
+      (environ 55 Mo). Un lien https://….trycloudflare.com s'affiche :
+      « Copier le lien », puis l'envoyer aux amis.
+    - L'ami : ouvrir ce lien dans un navigateur (rien à installer), ou le
+      coller dans « Multijoueur » de l'application (même version que l'hôte).
+    - Rien à régler sur la box, pas de compte. Le lien change à chaque fois
+      et ne marche que tant que l'hôte joue. Toute personne qui a le lien
+      peut entrer : ne pas le publier.
+    - Marche aussi avec « node server.js ». Hôte : Windows ou Linux 64 bits.
+    - La connexion passe par Cloudflare (cloudflared, licence Apache 2.0),
+      téléchargé depuis sa page officielle et vérifié (app/tunnel.js).
+
   Pour les développeurs (fabriquer l'installateur) :
       cd app
       npm install

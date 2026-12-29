@@ -5,6 +5,7 @@ const http = require('http');
 const fs = require('fs');
 const os = require('os');
 const WebSocket = require('ws');
+const tunnel = require('./tunnel');
 
 let server = null, wss = null, current = null;
 const v2 = { host: null, guests: new Map(), nextId: 1 };
@@ -28,7 +29,14 @@ function localIps() {
 
 function send(ws, obj) { if (ws && ws.readyState === WebSocket.OPEN) ws.send(typeof obj === 'string' ? obj : JSON.stringify(obj)); }
 
-function onConnection(ws) {
+// L'hôte demande à être joignable par Internet : on lui renvoie l'avancement, puis l'adresse.
+function goOnline(ws) {
+  if (!current) return;
+  tunnel.open(current.port, step => send(ws, { t: 'online', step }), () => send(ws, { t: 'online', error: 'down' }))
+    .then(url => send(ws, { t: 'online', url }), e => { if (e.message !== 'cancelled') send(ws, { t: 'online', error: e.message }); });
+}
+
+function onConnection(ws, remote) {
   const id = v2.nextId++;
   ws.role = null; ws.name = '';
   ws.on('message', raw => {
@@ -38,6 +46,7 @@ function onConnection(ws) {
       if (m.t !== 'hello') return;
       ws.name = String(m.name || '').replace(/[<>&"]/g, '').slice(0, 16) || ('Joueur' + id);
       if (m.role === 'host') {
+        if (remote) { ws.close(); return; } // par Internet, on ne peut que rejoindre
         if (v2.host && v2.host.readyState === WebSocket.OPEN) { send(ws, { t: 'error', e: 'busy' }); ws.close(); return; }
         v2.host = ws; ws.role = 'host';
         const ips = localIps();
@@ -52,6 +61,7 @@ function onConnection(ws) {
       return;
     }
     if (ws.role === 'host') {
+      if (m.t === 'online') { if (m.on) goOnline(ws); else tunnel.close(); return; }
       const to = m.to; delete m.to; const data = JSON.stringify(m);
       if (to === undefined || to === '*') v2.guests.forEach(g => send(g, data)); else send(v2.guests.get(to), data);
     } else {
@@ -62,7 +72,7 @@ function onConnection(ws) {
   });
   ws.on('close', () => {
     if (ws.role === 'host' && v2.host === ws) {
-      v2.host = null;
+      v2.host = null; tunnel.close();
       v2.guests.forEach(g => { send(g, { t: 'hostLeft' }); g.close(); }); v2.guests.clear();
     } else if (ws.role === 'guest') {
       v2.guests.delete(id); send(v2.host, { t: 'leave', id });
@@ -92,7 +102,7 @@ function start(port, gameFile, iconFile) {
     const ws = new WebSocket.Server({ noServer: true, maxPayload: 256 * 1024 * 1024 });
     srv.on('upgrade', (req, socket, head) => {
       if (!(req.url || '').startsWith('/v2')) { socket.destroy(); return; }
-      ws.handleUpgrade(req, socket, head, c => onConnection(c));
+      ws.handleUpgrade(req, socket, head, c => onConnection(c, !!req.headers['cf-connecting-ip']));
     });
     srv.once('error', err => { try { srv.close(); } catch (e) {} resolve({ ok: false, error: err.code || String(err) }); });
     srv.listen(port, '0.0.0.0', () => { server = srv; wss = ws; current = { port }; resolve({ ok: true, port, ips: localIps() }); });
@@ -100,6 +110,7 @@ function start(port, gameFile, iconFile) {
 }
 
 function stop() {
+  tunnel.close();
   if (wss) { for (const c of wss.clients) { try { c.terminate(); } catch (e) {} } try { wss.close(); } catch (e) {} }
   if (server) { try { server.close(); } catch (e) {} }
   server = null; wss = null; current = null; v2.host = null; v2.guests.clear();

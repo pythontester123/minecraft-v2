@@ -33,6 +33,7 @@
       "main.js",
       "preload.js",
       "lan.js",
+      "tunnel.js",
       "icon.png",
       "game/**",
       "package.json"

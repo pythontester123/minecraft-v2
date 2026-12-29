@@ -468,10 +468,10 @@ canvas#game.playing{cursor:none}
 </div>
 
 <div id="mp" class="screen dirt hidden">
-  <h1 data-t="mp.title">Multijoueur — réseau local</h1>
+  <h1 data-t="mp.title">Multijoueur</h1>
   <div class="form">
     <label><span data-t="mp.name">Votre pseudo</span><input type="text" id="mp-name" maxlength="16" placeholder="Alex"></label>
-    <label><span data-t="mp.addr">Adresse de l'hôte (IP:port)</span><input type="text" id="mp-addr" maxlength="64" placeholder="192.168.1.20:3000"></label>
+    <label><span data-t="mp.addr">Adresse de l'hôte (IP:port)</span><input type="text" id="mp-addr" maxlength="200" placeholder="192.168.1.20:3000"></label>
     <p id="mp-status" class="mpstatus"></p>
     <div class="btnrow">
       <button class="mcbtn" id="mp-join" data-t="mp.join">Rejoindre</button>
@@ -489,6 +489,7 @@ canvas#game.playing{cursor:none}
     <p id="mph-status" class="mpstatus"></p>
     <div class="btnrow">
       <button class="mcbtn" id="mph-open">Ouvrir le monde</button>
+      <button class="mcbtn" id="mph-online">Ouvrir en ligne (Internet)</button>
       <button class="mcbtn" id="mph-back" data-t="back">Retour</button>
     </div>
     <p class="mphelp" data-t="mph.help"></p>
@@ -570,10 +571,10 @@ const STR={
  'menu.credit.app':['Application Windows • WebGL2 • F11 : plein écran','Desktop app • WebGL2 • F11: fullscreen'],'worlds.export':['Exporter','Export'],'worlds.import':['Importer','Import'],'dlg.ok':['OK','OK'],
  'ws.exportfail':['Impossible d\'exporter ce monde :','Could not export this world:'],'ws.importbad':['Ce fichier n\'est pas un monde Minecraft V2 (.mcv2).','This file is not a Minecraft V2 world (.mcv2).'],
  'ws.importok':['Monde « {0} » importé !','World "{0}" imported!'],'ws.importsuffix':['(importé)','(imported)'],
- 'mph.help.app':['Le jeu crée lui-même le serveur : rien d\'autre à lancer. La première fois, si Windows demande d\'autoriser « Minecraft V2 » sur le réseau, cliquez « Autoriser » (réseaux privés). Votre ami doit être sur la même box / le même Wi-Fi.','The game starts its own server: nothing else to run. The first time, if Windows asks to allow "Minecraft V2" on the network, click "Allow" (private networks). Your friend must be on the same network.'],
- 'mp.help.app':['1. L\'hôte ouvre son monde, puis Échap → « Ouvrir en réseau local ».\n2. Entrez ici l\'adresse affichée chez l\'hôte (ex. 192.168.1.20:3000) et cliquez « Rejoindre ».\nLes deux PC doivent être sur la même box / le même Wi-Fi.','1. The host opens their world, then Esc → "Open to LAN".\n2. Enter the address shown on the host screen (e.g. 192.168.1.20:3000) and click "Join".\nBoth PCs must be on the same network.'],
- 'mp.title':['Multijoueur — réseau local','Multiplayer — LAN'],'mp.name':['Votre pseudo','Your name'],'mp.addr':['Adresse de l\'hôte (IP:port)','Host address (IP:port)'],'mp.join':['Rejoindre','Join'],
- 'mp.help':['1. Sur le PC de l\'hôte : lancez « node server.js » dans le dossier du jeu.\n2. L\'hôte ouvre son monde, puis Échap → « Ouvrir en réseau local ».\n3. Ici : entrez l\'adresse affichée chez l\'hôte (ex. 192.168.1.20:3000) et cliquez « Rejoindre ». Les deux PC doivent être sur la même box / le même Wi-Fi.','1. On the host PC, run "node server.js" in the game folder.\n2. The host opens their world, then Esc → "Open to LAN".\n3. Here: enter the address shown on the host screen (e.g. 192.168.1.20:3000) and click "Join". Both PCs must be on the same network.'],
+ 'mph.help.app':['Le jeu crée lui-même le serveur : rien d\'autre à lancer. La première fois, si Windows demande d\'autoriser « Minecraft V2 » sur le réseau, cliquez « Autoriser » (réseaux privés). Ami sur la même box / le même Wi-Fi : « Ouvrir le monde ». Ami ailleurs : « Ouvrir en ligne (Internet) », puis envoyez-lui le lien. La connexion passe par Cloudflare (gratuit, sans compte).','The game starts its own server: nothing else to run. The first time, if Windows asks to allow "Minecraft V2" on the network, click "Allow" (private networks). Friend on the same network: "Open world". Friend elsewhere: "Open online (Internet)", then send them the link. The connection goes through Cloudflare (free, no account).'],
+ 'mp.help.app':['1. L\'hôte ouvre son monde, puis Échap → « Ouvrir en réseau local ».\n2. Entrez ici l\'adresse affichée chez l\'hôte (ex. 192.168.1.20:3000) et cliquez « Rejoindre ».\nPar Internet : l\'hôte clique « Ouvrir en ligne » et vous envoie un lien https://… à coller ici.','1. The host opens their world, then Esc → "Open to LAN".\n2. Enter the address shown on the host screen (e.g. 192.168.1.20:3000) and click "Join".\nOver the Internet: the host clicks "Open online" and sends you an https://… link to paste here.'],
+ 'mp.title':['Multijoueur','Multiplayer'],'mp.name':['Votre pseudo','Your name'],'mp.addr':['Adresse de l\'hôte (IP:port, ou lien https://… reçu)','Host address (IP:port, or the https://… link)'],'mp.join':['Rejoindre','Join'],
+ 'mp.help':['1. Sur le PC de l\'hôte : lancez « node server.js » dans le dossier du jeu.\n2. L\'hôte ouvre son monde, puis Échap → « Ouvrir en réseau local ».\n3. Ici : entrez l\'adresse affichée chez l\'hôte (ex. 192.168.1.20:3000) et cliquez « Rejoindre ». Par Internet : l\'hôte clique « Ouvrir en ligne » et vous envoie un lien https://… à coller ici.','1. On the host PC, run "node server.js" in the game folder.\n2. The host opens their world, then Esc → "Open to LAN".\n3. Here: enter the address shown on the host screen (e.g. 192.168.1.20:3000) and click "Join". Over the Internet: the host clicks "Open online" and sends you an https://… link to paste here.'],
  'mph.title':['Ouvrir en réseau local','Open to LAN'],'mph.addr':['Serveur (node server.js sur ce PC)','Server (node server.js on this PC)'],
  'mph.help':['Lancez d\'abord « node server.js » dans le dossier du jeu, sur ce PC. Votre monde reste sauvegardé chez vous ; votre ami ouvre l\'adresse affichée ci-dessus dans son navigateur et clique « Multijoueur ».','First run "node server.js" in the game folder on this PC. Your world stays saved on your PC; your friend opens the address shown above in their browser and clicks "Multiplayer".'],'death.title':['Vous êtes mort !','You died!'],'death.respawn':['Réapparaître','Respawn'],'death.title2':['Menu principal','Title screen'],
  'death.score':['Score : {0}','Score: {0}'],
@@ -9437,7 +9438,8 @@ const tr=(fr,en)=>LANG==='fr'?fr:en;
 const mp={active:false,role:null,ws:null,id:0,name:'',ip:'',port:3000,peers:new Map(),mirrors:new Map(),ctx:null,inNet:0,starting:false,queue:[],gotError:false,
   outBlocks:[],outSfx:[],snapT:0,pT:0,timeT:0,pstT:5,cT:0,cSeq:0,walk:0,amp:0,openC:null,hintT:0,status:()=>{}};
 function mpDefaultAddr(){ return /^https?:$/.test(location.protocol)&&location.host?location.host:'localhost:3000'; }
-function mpUrl(addr){ let a=String(addr||'').trim()||mpDefaultAddr(); a=a.replace(/^(https?|wss?):\/\//i,'').replace(/\/.*$/,''); if(!/:\d+$/.test(a)) a+=':3000'; return 'ws://'+a+'/v2'; }
+function mpUrl(addr){ let a=String(addr||'').trim()||mpDefaultAddr(); a=a.replace(/^(https?|wss?):\/\//i,'').replace(/\/.*$/,''); if(mpSecure(addr,a)) return 'wss://'+a+'/v2'; if(!/:\d+$/.test(a)) a+=':3000'; return 'ws://'+a+'/v2'; }
+function mpSecure(raw,host){ return /^\s*(https|wss):\/\//i.test(raw||'')||/\.trycloudflare\.com$/i.test(host)||(location.protocol==='https:'&&host===location.host); }
 function mpSend(o){ if(mp.ws&&mp.ws.readyState===1) mp.ws.send(JSON.stringify(o)); }
 function mpSendTo(id,o){ o.to=id; mpSend(o); }
 function mpCloneStack(s){ return s?cloneStack(s):null; }
@@ -9445,25 +9447,27 @@ function mpInvCopy(a){ return Array.from(a||[],mpCloneStack); }
 /* ---------- connexion ---------- */
 function mpConnect(role,name,addr,status){ mpClose(); const url=mpUrl(addr); let ws; mp.status=status; mp.gotError=false;
   try{ ws=new WebSocket(url); }catch(e){ status(tr('Adresse invalide.','Invalid address.'),true); return; }
-  mp.ws=ws; mp.name=name; status(tr('Connexion à ','Connecting to ')+url.slice(5,-3)+'…');
+  mp.ws=ws; mp.name=name; status(tr('Connexion à ','Connecting to ')+url.replace(/^wss?:\/\//,'').slice(0,-3)+'…');
   ws.onopen=()=>ws.send(JSON.stringify({t:'hello',role,name}));
-  setTimeout(()=>{ if(mp.ws===ws&&!mp.role){ mp.gotError=true; status(tr('Le serveur ne répond pas : vérifiez l\'adresse (ce doit être un serveur Minecraft V2).','The server does not answer: check the address (it must be a Minecraft V2 server).'),true); mpClose(); } },8000);
+  setTimeout(()=>{ if(mp.ws===ws&&!mp.role){ mp.gotError=true; status(tr('Le serveur ne répond pas : vérifiez l\'adresse (ce doit être un serveur Minecraft V2).','The server does not answer: check the address (it must be a Minecraft V2 server).'),true); mpClose(); } },url.startsWith('wss')?20000:8000);
   ws.onmessage=ev=>{ let m; try{ m=JSON.parse(ev.data); }catch(e){ return; } try{ mpOnMessage(m); }catch(e){ console.warn('Multijoueur',m&&m.t,e); } };
   ws.onclose=()=>{ if(mp.ws!==ws) return; const was=mp.active, r=mp.role; mp.ws=null; mpReset();
     if(!was){ if(!mp.gotError) status(window.mcApp&&role==='host'?tr('Le port '+(mpUrl(addr).match(/:(\d+)\//)||[])[1]+' est déjà utilisé par un autre programme (par exemple « node server.js ») : fermez-le puis réessayez.','The port is already used by another program (e.g. "node server.js"): close it and try again.')
+        :url.startsWith('wss')?tr('Impossible de joindre l\'hôte par Internet. Le lien change à chaque partie : demandez-lui le lien du moment et vérifiez qu\'il est bien « en ligne ».','Cannot reach the host over the Internet. The link changes every game: ask for the current one and check the host is online.')
         :window.mcApp?tr('Impossible de joindre l\'hôte. Vérifiez l\'adresse, que l\'hôte a bien fait « Ouvrir en réseau local » et que vous êtes sur la même box / le même Wi-Fi.','Cannot reach the host. Check the address, that the host opened the world to LAN, and that you are on the same network.')
         :tr('Impossible de joindre le serveur. Sur le PC de l\'hôte, lancez « node server.js » (ou utilisez l\'appli Minecraft V2), puis vérifiez l\'adresse (même Wi-Fi/box).','Cannot reach the server. On the host PC run "node server.js" (or use the Minecraft V2 app), then check the address (same network).'),true); return; }
     if(r==='guest'&&!world.menu) mpGuestEnd(tr('La connexion avec l\'hôte a été perdue.','Lost connection to the host.'));
     else if(r==='host'&&!world.menu) chat(tr('Le monde n\'est plus ouvert en réseau local (serveur arrêté ?).','Your world is no longer open to LAN (server stopped?).'),'#fc8'); };
 }
 function mpClose(){ const ws=mp.ws, wasHost=mp.role==='host'; mp.ws=null; if(ws){ try{ ws.close(); }catch(e){} } mpReset(); if(wasHost&&window.mcApp) window.mcApp.stopLan(); }
-function mpReset(){ if(mpBg){ mpBg.terminate(); mpBg=null; } mp.active=false; mp.role=null; mp.peers.clear(); mp.mirrors.clear(); mp.ctx=null; mp.inNet=0; mp.starting=false; mp.queue.length=0; mp.outBlocks.length=0; mp.outSfx.length=0; mp.openC=null;
+function mpReset(){ if(mpBg){ mpBg.terminate(); mpBg=null; } mp.active=false; mp.role=null; mp.online=null; mp.peers.clear(); mp.mirrors.clear(); mp.ctx=null; mp.inNet=0; mp.starting=false; mp.queue.length=0; mp.outBlocks.length=0; mp.outSfx.length=0; mp.openC=null;
   for(const e of world.entities) if(e.mirror) e.dead=true; const nt=$('nametags'); if(nt) nt.innerHTML=''; mpRefreshPause(); }
 function mpOnMessage(m){
   if(m.t==='welcome'){ mp.id=m.id; mp.role=m.role;
-    if(m.role==='host'){ mp.active=true; mpBackgroundTicker(); mp.ip=m.ip; mp.ips=m.ips||[m.ip]; mp.port=m.port; player.name=mp.name; mp.status(mpHostInfo()); chat(tr('Monde ouvert en réseau local. Adresse pour votre ami : ','World open to LAN. Address for your friend: ')+mp.ip+':'+mp.port,'#8f8'); mpRefreshPause(); }
+    if(m.role==='host'){ mp.active=true; mpBackgroundTicker(); mp.ip=m.ip; mp.ips=m.ips||[m.ip]; mp.port=m.port; player.name=mp.name; mp.status(mpHostInfo()); if(mp.wantOnline){ mp.wantOnline=false; mpGoOnline(); } chat(tr('Monde ouvert en réseau local. Adresse pour votre ami : ','World open to LAN. Address for your friend: ')+mp.ip+':'+mp.port,'#8f8'); mpRefreshPause(); }
     else mp.status(tr('Connecté à la partie de ','Connected to ')+m.host+'…');
     return; }
+  if(m.t==='online'&&mp.role==='host'){ mpOnlineMsg(m); return; }
   if(m.t==='error'){ mp.gotError=true; mp.status({nohost:tr('Aucun monde n\'est ouvert sur ce serveur : l\'hôte doit d\'abord faire Échap → « Ouvrir en réseau local ».','No world is open on this server: the host must first press Esc → "Open to LAN".'),busy:tr('Un autre monde est déjà ouvert sur ce serveur.','Another world is already open on this server.'),full:tr('La partie est pleine.','The game is full.')}[m.e]||m.e,true); return; }
   if(mp.role==='host') mpHostMsg(m); else if(mp.role==='guest') mpGuestMsg(m);
 }
@@ -9697,12 +9701,24 @@ function mpNameTags(vp){ const box=$('nametags'); if(!box) return; if(world.menu
   for(const el of [...box.children]) if(!seen.has(el.dataset.id)) el.remove(); }
 /* ---------- interface ---------- */
 function mpHostUrl(){ return 'http://'+mp.ip+':'+mp.port+'/v2'; }
-function mpHostInfo(){ const names=[...mp.peers.values()].map(p=>p.name); const alt=(mp.ips||[]).filter(x=>x!==mp.ip).slice(0,3).map(x=>x+':'+mp.port);
+function mpGoOnline(){ mp.online={step:'connect'}; mpSend({t:'online',on:1}); mpOnlineShow(); }
+function mpOnlineShow(){ if(screenOpen()==='mphost'){ mpStatusHost(mpHostInfo(),!!(mp.online&&mp.online.error)); mpHostButtons(); } }
+function mpOnlineMsg(m){ mp.online={step:m.step,url:m.url,error:m.error}; if(m.url) chat(tr('Monde en ligne ! Lien pour vos amis : ','World online! Link for your friends: ')+m.url,'#8f8');
+  else if(m.error) chat(mpOnlineError(m.error),'#fc8'); mpOnlineShow(); }
+function mpOnlineError(e){ return ({unsupported:tr('Le jeu en ligne marche seulement avec Windows ou Linux 64 bits chez l\'hôte.','Hosting online needs 64-bit Windows or Linux.'),download:tr('Le téléchargement de l\'outil de connexion a échoué : vérifiez Internet, puis réessayez.','Downloading the connection tool failed: check your Internet, then retry.'),
+  checksum:tr('L\'outil de connexion téléchargé est abîmé : il n\'a pas été lancé. Réessayez.','The downloaded connection tool is corrupt and was not run. Retry.'),blocked:tr('L\'outil de connexion n\'a pas pu démarrer (antivirus ?).','The connection tool could not start (antivirus?).'),
+  down:tr('La connexion Internet du monde a été coupée : cliquez « Ouvrir en ligne » pour avoir un nouveau lien.','The online connection was lost: click "Open online" for a new link.')})[e]||tr('Impossible de se mettre en ligne (Internet coupé ou bloqué par ce réseau ?). Réessayez.','Could not go online (no Internet, or blocked by this network?). Retry.'); }
+async function mpCopyLink(){ const url=mp.online&&mp.online.url; if(!url) return; const b=$('mph-online'); let ok=false; try{ await navigator.clipboard.writeText(url); ok=true; }catch(e){ const a=document.createElement('textarea'); a.value=url; document.body.appendChild(a); a.select(); try{ ok=document.execCommand('copy'); }catch(e2){} a.remove(); }
+  b.textContent=ok?tr('Lien copié !','Link copied!'):tr('Copie impossible','Copy failed'); setTimeout(mpHostButtons,1500); }
+function mpHostInfo(){ const o=mp.online; if(!o) return mpHostInfoLan(); const names=[...mp.peers.values()].map(p=>p.name);
+  if(o.error) return mpOnlineError(o.error)+'\n'+mpHostInfoLan(); if(!o.url) return o.step==='download'?tr('Première fois : téléchargement de l\'outil de connexion (environ 55 Mo)…','First time: downloading the connection tool (about 55 MB)…'):tr('Mise en ligne du monde…','Going online…');
+  return tr('Monde en ligne ! Lien à envoyer à vos amis :','World online! Link to send to your friends:')+'\n'+o.url+'\n'+tr('Ils l\'ouvrent dans leur navigateur, ou le collent dans « Multijoueur ». Toute personne qui a ce lien peut entrer.','They open it in a browser, or paste it in "Multiplayer". Anyone with this link can join.')+'\n'+(names.length?tr('Connectés : ','Connected: ')+names.join(', '):tr('Personne n\'est encore connecté.','Nobody has joined yet.')); }
+function mpHostInfoLan(){ const names=[...mp.peers.values()].map(p=>p.name); const alt=(mp.ips||[]).filter(x=>x!==mp.ip).slice(0,3).map(x=>x+':'+mp.port);
   return tr('Monde ouvert ! Adresse à donner à votre ami : ','World open! Address for your friend: ')+mp.ip+':'+mp.port+'\n'+tr('Dans l\'appli : « Multijoueur » → cette adresse. Dans un navigateur : ','In the app: "Multiplayer" → this address. In a browser: ')+mpHostUrl()
     +(alt.length?'\n'+tr('Si ça ne marche pas, essayez : ','If it does not work, try: ')+alt.join(tr(' ou ',' or ')):'')+'\n'+(names.length?tr('Connectés : ','Connected: ')+names.join(', '):tr('Personne n\'est encore connecté.','Nobody has joined yet.')); }
 function mpOpenScreen(which){ if(which==='mp'){ $('mp-name').value=settings.mpName||''; $('mp-addr').value=/^https?:$/.test(location.protocol)?mpDefaultAddr():(settings.mpAddr||''); mpStatusJoin(''); showScreen('mp'); $('mp-name').focus(); }
   else { $('mph-name').value=settings.mpName||player.name||'Steve'; $('mph-addr').value=mpDefaultAddr(); mpStatusHost(mp.role==='host'?mpHostInfo():''); mpHostButtons(); showScreen('mphost'); } }
-function mpHostButtons(){ const on=mp.role==='host'; $('mph-open').textContent=on?tr('Fermer le réseau local','Close LAN'):tr('Ouvrir le monde','Open world'); $('mph-name').disabled=on; $('mph-addr').disabled=on; }
+function mpHostButtons(){ const on=mp.role==='host', o=on&&mp.online&&!mp.online.error?mp.online:null, bo=$('mph-online'); bo.textContent=o&&o.url?tr('Copier le lien','Copy link'):o?tr('Connexion…','Connecting…'):tr('Ouvrir en ligne (Internet)','Open online (Internet)'); bo.disabled=!!(o&&!o.url); $('mph-open').textContent=on?tr('Fermer aux autres joueurs','Close to other players'):tr('Ouvrir le monde','Open world'); $('mph-name').disabled=on; $('mph-addr').disabled=on; }
 function mpStatusJoin(msg,err){ const el=$('mp-status'); if(el){ el.textContent=msg; el.style.color=err?'#f88':'#cfc'; } }
 function mpStatusHost(msg,err){ const el=$('mph-status'); if(el){ el.textContent=msg; el.style.color=err?'#f88':'#cfc'; } }
 function mpRefreshPause(){ const b=$('btn-lan'); if(!b) return; const g=mp.role==='guest'&&(mp.active||mp.starting);
@@ -9713,7 +9729,9 @@ function mpInitUI(){
   const join=()=>{ const name=($('mp-name').value.trim().replace(/[<>&"]/g,'')||'Alex').slice(0,16), addr=$('mp-addr').value.trim(); settings.mpName=name; if(!/^https?:$/.test(location.protocol)) settings.mpAddr=addr; saveSettings(); mpConnect('guest',name,addr,mpStatusJoin); };
   $('mp-join').onclick=join; for(const id of ['mp-name','mp-addr']) $(id).addEventListener('keydown',e=>{ if(e.key==='Enter') join(); });
   $('btn-lan').onclick=()=>mpOpenScreen('mphost'); $('mph-back').onclick=()=>{ showScreen('pause'); mpRefreshPause(); };
-  $('mph-open').onclick=async()=>{ if(mp.role==='host'){ mpClose(); mpHostButtons(); mpStatusHost(tr('Réseau local fermé : les invités ont été déconnectés.','LAN closed: guests were disconnected.')); return; }
+  $('mph-online').onclick=()=>{ if(mp.role==='host'){ if(mp.online&&mp.online.url) mpCopyLink(); else if(!mp.online||mp.online.error) mpGoOnline(); return; } mp.wantOnline=true; mpOpenWorld(); };
+  $('mph-open').onclick=()=>{ mp.wantOnline=false; mpOpenWorld(); };
+  const mpOpenWorld=async()=>{ if(mp.role==='host'){ mpClose(); mpHostButtons(); mpStatusHost(tr('Réseau local fermé : les invités ont été déconnectés.','LAN closed: guests were disconnected.')); return; }
     const name=($('mph-name').value.trim().replace(/[<>&"]/g,'')||'Steve').slice(0,16), addr=$('mph-addr').value.trim(); settings.mpName=name; saveSettings();
     const st=(m,e)=>{ mpStatusHost(m,e); mpHostButtons(); };
     if(window.mcApp){ // application : elle démarre elle-même le serveur du réseau local
