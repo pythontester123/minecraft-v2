@@ -51,9 +51,11 @@ async function published(host) {
 }
 async function waitPublished(host, alive) {
   let ok = null;
-  for (const end = Date.now() + 90000; Date.now() < end && alive();) {
+  const t0 = Date.now(); // vu en vrai : le nom peut mettre plusieurs minutes à apparaître
+  for (const end = t0 + 900000; Date.now() < end && alive();) {
     await new Promise(r => setTimeout(r, 3000));
     ok = await published(host); if (ok) return true;
+    if (ok === null && Date.now() - t0 > 60000) return null;
   }
   return ok; // false : le lien n'existe pas ; null : non vérifiable, on le donne quand même
 }
